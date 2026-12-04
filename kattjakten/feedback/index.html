@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Kattjakten – feedback | Pelican Games</title>
+    <script>
+      // The Kattjakten feedback form. The game links here (pelicangames.se/kattjakten/feedback/),
+      // so the form can be swapped without a new build.
+      var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdMqk-JAwRVfap_pP2lmKKS-ssR-rcf4ZxbxYaK0kyUI-xlbw/viewform";
+
+      // Query parameters the game sends (build, platform), mapped to the form's pre-fill fields
+      // (in the form: ⋮ → Get pre-filled link, fill the field, copy its entry.NNN).
+      // Parameters not listed here are dropped.
+      var FIELDS = {
+        // build: "entry.111111111",
+        // platform: "entry.222222222",
+      };
+
+      var target = new URL(FORM);
+      new URLSearchParams(location.search).forEach(function (value, key) {
+        if (FIELDS[key]) target.searchParams.set(FIELDS[key], value);
+      });
+      if (Object.keys(FIELDS).length) target.searchParams.set("usp", "pp_url");
+      location.replace(target.href);
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=https://docs.google.com/forms/d/e/1FAIpQLSdMqk-JAwRVfap_pP2lmKKS-ssR-rcf4ZxbxYaK0kyUI-xlbw/viewform"></noscript>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding: 3em; background: #050505; color: #a1a1aa;">
+    <p>Öppnar feedbackformuläret… <a style="color: #fff;" href="https://docs.google.com/forms/d/e/1FAIpQLSdMqk-JAwRVfap_pP2lmKKS-ssR-rcf4ZxbxYaK0kyUI-xlbw/viewform">Klicka här om inget händer.</a></p>
+</body>
+</html>
